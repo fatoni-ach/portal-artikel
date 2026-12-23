@@ -67,7 +67,12 @@ class PostController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $titlePage = "Halaman Edit Post";
+        $post = Post::find($id);
+
+        $categories = Category::get();
+
+        return view('posts.edit', compact('titlePage','post', 'categories'));
     }
 
     /**
@@ -75,7 +80,24 @@ class PostController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $data = $request->validate([
+            'category_id' => 'required',
+            'title' => 'required|max:200',
+            'content' => 'required|min:20',
+            'status' => 'required|in:draft,published',
+        ]);
+
+        $data['slug'] = Str::slug($data['title']);
+
+        $post = Post::find($id);
+
+        if(empty($post)){
+            abort(404);
+        }
+
+        $post->update($data);
+
+        return redirect('/posts')->with('success', 'Artikel berhasil diperbaharui');
     }
 
     /**

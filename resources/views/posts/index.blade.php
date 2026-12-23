@@ -12,6 +12,7 @@
         <tr>
             <th>Judul Artikel</th>
             <th>Status</th>
+            <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -19,6 +20,9 @@
         <tr>
             <td>{{ $post->title }}</td>
             <td>{{ $post->status }}</td>
+            <td> 
+                <a class="btn btn-primary" href="/posts/{{ $post->id }}/edit">Edit</a>    
+            </td>
         </tr>
         @empty
         <tr>
