@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
@@ -44,7 +45,15 @@ class PostController extends Controller
             'title' => 'required|max:200',
             'content' => 'required|min:20',
             'status' => 'required|in:draft,published',
+            'cover' => 'nullable|image|mimes:jpg,png|max:2048'
         ]);
+        
+        if ($request->hasFile('cover')) {
+            $data['cover'] = $request->file('cover')
+                                ->store('covers', 'public');
+        }
+
+        // dd($data);
 
         // dd($data);
         $data['slug'] = Str::slug($data['title']);
@@ -93,6 +102,12 @@ class PostController extends Controller
 
         if(empty($post)){
             abort(404);
+        }
+
+        if ($request->hasFile('cover')) {
+            $data['cover'] = $request->file('cover')
+                                ->store('covers', 'public');
+            Storage::disk('public')->delete($post->cover);
         }
 
         $post->update($data);

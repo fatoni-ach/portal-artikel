@@ -14,7 +14,7 @@
     </div>
 @endif
 
-<form class="form form-input" action="/posts/{{$post->id}}" method="POST">
+<form class="form form-input" action="/posts/{{$post->id}}" method="POST" enctype="multipart/form-data">
     @method('PUT')
     @csrf
     <div class="mb-2">
@@ -39,6 +39,13 @@
             {{$message}}
         </div>
         @enderror
+    </div>
+
+    <img src="{{ asset('storage/'.$post->cover) }}" width="120">
+
+    <div class="mb-3">
+        <label for="cover" class="form-label">Cover</label>
+        <input class="form-control" type="file" id="cover" name="cover">
     </div>
 
     <div class="mb-2">

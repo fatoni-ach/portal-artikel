@@ -14,7 +14,7 @@
     </div>
 @endif
 
-<form class="form form-input" action="/posts" method="POST">
+<form class="form form-input" enctype="multipart/form-data" action="/posts" method="POST">
     @csrf
     <div class="mb-2">
         <label class="form-label" for="category_id">Category</label>
@@ -38,6 +38,11 @@
             {{$message}}
         </div>
         @enderror
+    </div>
+
+    <div class="mb-3">
+        <label for="cover" class="form-label">Cover</label>
+        <input class="form-control" type="file" id="cover" name="cover">
     </div>
 
     <div class="mb-2">
