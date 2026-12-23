@@ -21,7 +21,13 @@
             <td>{{ $post->title }}</td>
             <td>{{ $post->status }}</td>
             <td> 
-                <a class="btn btn-primary" href="/posts/{{ $post->id }}/edit">Edit</a>    
+                <a class="btn btn-primary" href="/posts/{{ $post->id }}/edit">Edit</a>
+                <form action="/posts/{{ $post->id }}" method="POST"
+                    onsubmit="return confirm('Hapus artikel?')">
+                    @csrf 
+                    @method('DELETE')
+                    <button class="btn btn-danger">Hapus</button>
+                </form>
             </td>
         </tr>
         @empty
